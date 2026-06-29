@@ -1,6 +1,6 @@
 # BatteryGuard 🔋
 
-> **Status:** Fully vibe coded app ⚡ Built with passion, tested with precision, and optimized for real-life electronic health.
+> **Status:** Active ⚡ Built with passion, tested with precision, and optimized for real-life electronic health.
 
 BatteryGuard is a lightweight, low-overhead background utility designed to protect your laptop and device batteries from overcharging, excessive heat, and accelerated degradation. It runs quietly in your system tray/console and alerts you with a repeating alarm and toast notification the moment your battery reaches a healthy maximum state (e.g., 95% or a custom threshold), ensuring optimal chemical lifespans.
 
@@ -103,5 +103,6 @@ battery-guard/
 
 ---
 
-## 🤝 Fully Vibe Coded
-This application is completely vibe-coded. Built using Python, modern modules (`psutil`, `plyer`), and clean system architecture to deliver robust and simple background protection for your electronic gear. Enjoy your healthy battery!
+## 🤝 Contributing & Support
+Built using Python, modern modules (`psutil`, `plyer`), and clean system architecture to deliver robust and simple background protection for your electronic gear. Enjoy your healthy battery!
+
