@@ -101,8 +101,3 @@ battery-guard/
 └── README.md          # Project documentation
 ```
 
----
-
-## 🤝 Contributing & Support
-Built using Python, modern modules (`psutil`, `plyer`), and clean system architecture to deliver robust and simple background protection for your electronic gear. Enjoy your healthy battery!
-
