@@ -22,12 +22,12 @@ class AlarmManager:
                 # Play standard system hand/stop sound asynchronously so stop() can purge immediately
                 winsound.PlaySound("SystemHand", winsound.SND_ALIAS | winsound.SND_ASYNC)
                 return
-            except Exception:
+            except (ImportError, RuntimeError, OSError):
                 if winsound is not None:
                     try:
                         winsound.Beep(1000, 500)
                         return
-                    except Exception:
+                    except (RuntimeError, OSError):
                         pass
         # Unix/macOS or fallback beep
         print("\a", end="", flush=True)
@@ -38,7 +38,7 @@ class AlarmManager:
             try:
                 import winsound
                 winsound.PlaySound(None, winsound.SND_PURGE)
-            except Exception:
+            except (ImportError, RuntimeError, OSError):
                 pass
 
     def _ring_loop(self, message: str, stop_event: threading.Event) -> None:
@@ -110,5 +110,3 @@ def stop_alarm() -> None:
 def is_alarm_ringing() -> bool:
     """Check if the alarm is currently ringing."""
     return _manager.is_ringing()
-
-

@@ -8,5 +8,3 @@ if errorlevel 1 (
 )
 python main.py run
 if errorlevel 1 pause
-
-

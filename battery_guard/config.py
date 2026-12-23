@@ -38,7 +38,7 @@ def _parse_clamped_int(val, default: int, min_val: int, max_val: int | None = No
         return default
     try:
         parsed = int(val)
-    except (ValueError, TypeError):
+    except (ValueError, TypeError, OverflowError):
         return default
     if max_val is not None:
         return max(min_val, min(max_val, parsed))
@@ -108,6 +108,3 @@ def save_config(config: dict) -> None:
         except OSError:
             pass
         raise
-
-
-

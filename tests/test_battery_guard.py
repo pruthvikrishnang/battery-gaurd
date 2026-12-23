@@ -10,7 +10,6 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 import main as cli_main
-from battery_guard import alarm as alarm_module
 from battery_guard import battery as battery_module
 from battery_guard import config as config_module
 from battery_guard import monitor as monitor_module
@@ -99,6 +98,13 @@ class TestBatteryGuard(unittest.TestCase):
         with open(config_module.CONFIG_PATH, "w", encoding="utf-8") as f:
             json.dump([1, 2, 3], f)
         self.assertEqual(load_config()["threshold"], config_module.DEFAULT_THRESHOLD)
+
+        # Non-finite float (Infinity) falls back cleanly instead of raising OverflowError
+        with open(config_module.CONFIG_PATH, "w", encoding="utf-8") as f:
+            f.write('{"threshold": Infinity, "poll_idle_sec": 60}')
+        loaded = load_config()
+        self.assertEqual(loaded["threshold"], config_module.DEFAULT_THRESHOLD)
+        self.assertEqual(loaded["poll_idle_sec"], 60)
 
     def test_parse_bool_strict(self):
         for truthy in (True, 1, "true", "TRUE", "1", "yes", "on", " Yes "):

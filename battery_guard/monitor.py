@@ -118,5 +118,3 @@ class BatteryMonitor:
             self.running = False
             stop_alarm()
             print("BatteryGuard stopped.")
-
-

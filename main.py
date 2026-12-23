@@ -84,7 +84,9 @@ def cmd_test_alarm():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="BatteryGuard - Prevent battery overcharging and optimize battery health")
+    parser = argparse.ArgumentParser(
+        description="BatteryGuard - Prevent battery overcharging and optimize battery health"
+    )
     sub = parser.add_subparsers(dest="cmd")
 
     sub.add_parser("run", help="Start the background monitor")
@@ -112,5 +114,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-

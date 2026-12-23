@@ -28,5 +28,3 @@ def get_battery_status() -> dict | None:
     except Exception:
         # Fallback if psutil fails or is unsupported on the platform
         return None
-
-

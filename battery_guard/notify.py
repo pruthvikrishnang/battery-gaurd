@@ -33,5 +33,3 @@ def send_notification(title: str, message: str) -> bool:
 
     print(log_msg)
     return True
-
-
