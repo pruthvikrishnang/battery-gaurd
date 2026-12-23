@@ -2,7 +2,7 @@
 
 > **Status:** Active ⚡ Built with passion, tested with precision, and optimized for real-life electronic health.
 
-BatteryGuard is a lightweight, low-overhead background utility designed to protect your laptop and device batteries from overcharging, excessive heat, and accelerated degradation. It runs quietly in your system tray/console and alerts you with a repeating alarm and toast notification the moment your battery reaches a healthy maximum state (e.g., 95% or a custom threshold), ensuring optimal chemical lifespans.
+BatteryGuard is a lightweight, low-overhead background utility designed to protect your laptop and device batteries from overcharging, excessive heat, and accelerated degradation. It runs quietly in your console and alerts you with a repeating alarm and toast notification the moment your battery reaches a healthy maximum state (e.g., 95% or a custom threshold), ensuring optimal chemical lifespans.
 
 ---
 

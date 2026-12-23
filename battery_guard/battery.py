@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import psutil
 
 # Hook for mocking battery status during testing
@@ -13,12 +15,18 @@ def get_battery_status() -> dict | None:
         battery = psutil.sensors_battery()
         if battery is None:
             return None
+        secs_left = battery.secsleft
+        if secs_left in (psutil.POWER_TIME_UNLIMITED, psutil.POWER_TIME_UNKNOWN) or (
+            isinstance(secs_left, (int, float)) and secs_left < 0
+        ):
+            secs_left = None
         return {
-            "percent": int(battery.percent),
+            "percent": max(0, min(100, int(battery.percent))),
             "charging": battery.power_plugged,
-            "secs_left": battery.secsleft if battery.secsleft != psutil.POWER_TIME_UNLIMITED else None,
+            "secs_left": secs_left,
         }
     except Exception:
         # Fallback if psutil fails or is unsupported on the platform
         return None
+
 

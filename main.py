@@ -1,7 +1,8 @@
 import argparse
 import sys
 
-from battery_guard.config import load_config, save_config, CONFIG_PATH
+from battery_guard import config as config_module
+from battery_guard.config import load_config, parse_bool_strict, save_config
 from battery_guard.monitor import BatteryMonitor
 
 
@@ -15,21 +16,49 @@ def cmd_status():
     if not s:
         print("No battery found.")
         return
-    print(f"Battery: {s['percent']}% | Charging: {s['charging']}")
+    charging_display = "Unknown" if s["charging"] is None else s["charging"]
+    print(f"Battery: {s['percent']}% | Charging: {charging_display}")
 
 
 def cmd_config(args):
     cfg = load_config()
+    updated = any(
+        val is not None
+        for val in (args.threshold, args.poll_charging, args.poll_idle, args.alarm)
+    )
+    if not updated:
+        print(f"Current config ({config_module.CONFIG_PATH}):")
+        for k, v in cfg.items():
+            print(f"  {k}: {v}")
+        return
+
     if args.threshold is not None:
-        cfg["threshold"] = max(1, min(100, args.threshold))
+        clamped = max(1, min(100, args.threshold))
+        if clamped != args.threshold:
+            print(f"Note: threshold clamped from {args.threshold} to {clamped} (valid range: 1-100).")
+        cfg["threshold"] = clamped
     if args.poll_charging is not None:
-        cfg["poll_charging_sec"] = max(1, args.poll_charging)
+        clamped = max(1, args.poll_charging)
+        if clamped != args.poll_charging:
+            print(f"Note: poll_charging_sec clamped from {args.poll_charging} to {clamped} (minimum: 1).")
+        cfg["poll_charging_sec"] = clamped
     if args.poll_idle is not None:
-        cfg["poll_idle_sec"] = max(5, args.poll_idle)
+        clamped = max(5, args.poll_idle)
+        if clamped != args.poll_idle:
+            print(f"Note: poll_idle_sec clamped from {args.poll_idle} to {clamped} (minimum: 5).")
+        cfg["poll_idle_sec"] = clamped
     if args.alarm is not None:
-        cfg["alarm_enabled"] = args.alarm.lower() in ("true", "1", "yes", "on")
+        try:
+            cfg["alarm_enabled"] = parse_bool_strict(args.alarm)
+        except ValueError:
+            print(
+                f"Error: invalid --alarm value {args.alarm!r}. Use true/false (or yes/no, on/off, 1/0).",
+                file=sys.stderr,
+            )
+            sys.exit(2)
+
     save_config(cfg)
-    print(f"Config saved to {CONFIG_PATH}")
+    print(f"Config saved to {config_module.CONFIG_PATH}")
     for k, v in cfg.items():
         print(f"  {k}: {v}")
 
@@ -38,13 +67,19 @@ def cmd_test_alarm():
     from battery_guard.alarm import trigger_alarm_async, stop_alarm
     from battery_guard.notify import send_notification
     import time
-    
+
     print("Testing Notification and Alarm Sound...")
-    send_notification("BatteryGuard Test", "Testing notification and sound systems...")
+    notified = send_notification("BatteryGuard Test", "Testing notification and sound systems...")
+    if not notified:
+        print("Note: Desktop notification unavailable; fell back to console output.")
     trigger_alarm_async("TEST ALARM - Silencing automatically in 5 seconds.")
-    
-    time.sleep(5)
-    stop_alarm()
+
+    try:
+        time.sleep(5)
+    except KeyboardInterrupt:
+        print("\nTest interrupted.")
+    finally:
+        stop_alarm()
     print("Test complete.")
 
 
@@ -77,4 +112,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
